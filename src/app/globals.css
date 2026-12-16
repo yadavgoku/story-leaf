@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Brand green, sampled from the design reference */
+  --color-brand-50: #edf7f0;
+  --color-brand-100: #d4eddc;
+  --color-brand-200: #a9dab9;
+  --color-brand-300: #76c192;
+  --color-brand-400: #40a56a;
+  --color-brand-500: #1d8d4e;
+  --color-brand-600: #16773f;
+  --color-brand-700: #126335;
+  --color-brand-800: #0f4e2b;
+  --color-brand-900: #0b3c21;
+
+  /* Honey gold, the second colour: washes, highlights and stat tiles. Green stays the action colour. */
+  --color-honey-50: #fff9ec;
+  --color-honey-100: #ffefcd;
+  --color-honey-200: #ffe0a3;
+  --color-honey-300: #fccb6b;
+  --color-honey-400: #f5b03a;
+  --color-honey-700: #8a5a0b;
+
+  /* Neutrals */
+  --color-ink: #101828;
+  --color-ink-2: #344054;
+  --color-muted: #667085;
+  --color-faint: #98a2b3;
+  --color-line: #e8eaee;
+  --color-line-strong: #d0d5dd;
+  --color-canvas: #faf8f3;
+  --color-cream: #fbf7ef;
+  --color-sand: #f2f4f7; /* light grey: neutral chips, others' message bubbles */
+
+  /* ---------- Responsive scale: the one place to tune sizes for every screen ----------
+     Everything is in rem, and the root font-size (html, below) eases from ~14.5px on phones to 16px.
+     Headings and card/section spacing are also fluid: phone size -> desktop size (max = the desktop design). */
+  --text-meta: 0.8125rem; /* 13px on desktop */
+  --text-body: 0.9375rem; /* 15px */
+  --text-lead: 1.0625rem; /* 17px */
+  --text-section: clamp(1.25rem, 0.95rem + 1.2vw, 1.75rem); /* section headings 20 -> 28px */
+  --text-title: clamp(1.5rem, 1.1rem + 1.6vw, 2rem); /* page titles 24 -> 32px */
+  --text-title-lg: clamp(1.625rem, 1.05rem + 2.2vw, 2.25rem); /* 26 -> 36px */
+  --text-title-xl: clamp(1.75rem, 1rem + 2.8vw, 2.5rem); /* 28 -> 40px */
+  --text-display: clamp(2.125rem, 1.1rem + 4.2vw, 4rem); /* landing hero 34 -> 64px */
+  --text-stat: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); /* big numbers 24 -> 30px */
+
+  --spacing-card: clamp(1rem, 0.6rem + 1.5vw, 1.5rem); /* card padding 16 -> 24px  (p-card, px-card...) */
+  --spacing-card-sm: clamp(0.875rem, 0.65rem + 0.9vw, 1.25rem); /* 14 -> 20px */
+  --spacing-grid: clamp(0.75rem, 0.3rem + 1.6vw, 1.5rem); /* gap between cards in grids 12 -> 24px */
+  --spacing-page: clamp(1.25rem, 0.4rem + 2.8vw, 2.5rem); /* space under the navbar at the top of pages 20 -> 40px */
+  --spacing-section: clamp(2.5rem, 1rem + 5.5vw, 6rem); /* vertical rhythm between page sections 40 -> 96px */
+
+  --shadow-card: 0 1px 2px 0 rgb(16 24 40 / 0.04), 0 1px 3px 0 rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 18px 40px -18px rgb(16 24 40 / 0.22), 0 2px 6px -2px rgb(16 24 40 / 0.06);
+  --shadow-pop: 0 24px 56px -16px rgb(16 24 40 / 0.28), 0 2px 8px -2px rgb(16 24 40 / 0.08);
+
+  --animate-fade-up: fade-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.18s ease-out both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.97) translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    /* Fluid base size: everything sized in rem (spacing, text, controls) eases down on phones
+       and up a touch on very large screens. 14.5px at 360 wide, 16px from ~1024, 17px at 2560. */
+    font-size: clamp(14.5px, 13.6px + 0.24vw, 16px);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 80px;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+  button, [role="button"], summary, label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Page container: the full window width, with gutters that grow with it */
+  .page {
+    width: 100%;
+    max-width: 2200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3.4vw, 4.5rem);
+  }
+
+  /* Background (PageArt.tsx): a warm wash plus each page's artwork on the right. */
+  .page-wash {
+    background:
+      radial-gradient(60rem 34rem at 0% 0%, rgb(255 224 163 / 0.5), transparent 70%),
+      radial-gradient(50rem 40rem at 30% 110%, rgb(212 237 220 / 0.55), transparent 70%),
+      linear-gradient(180deg, #fffaf0 0%, #fffdf9 45%, #fff 100%);
+  }
+  .page-art {
+    width: 62vw;
+    mask-image: linear-gradient(to right, transparent, #000 85%), linear-gradient(to bottom, #000 25%, transparent 75%);
+    mask-composite: intersect;
+  }
+  /* On the img, because the wrapper's fade-in animation ends at opacity 1 */
+  .page-art img { opacity: 0.2; }
+  @media (min-width: 1024px) {
+    .page-art { width: 40vw; }
+    .page-art img { opacity: 0.55; }
+  }
+  @media (min-width: 1920px) {
+    html { font-size: clamp(16px, 11.2px + 0.25vw, 17.5px); }
+  }
+  @media (min-width: 1536px) {
+    /* Content keeps the full width; the art sits behind it on the right and fades out to the left. */
+    .page-art {
+      width: 36vw;
+      mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 40%, #000 80%), linear-gradient(to bottom, #000 55%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .page-art img { opacity: 0.75; }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
